@@ -1,0 +1,78 @@
+% -------------------------------------------------------
+% BrincaTeX Style File — Base Visual Definition
+% -------------------------------------------------------
+% This style defines the visual structure, typography,
+% and page layout for BrincaTeX documents.
+% Version: 0.1 (initial)
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{brincatex}[2025/10/06 Base layout and style for BrincaTeX]
+
+% -------------------------------------------------------
+% Basic packages
+% -------------------------------------------------------
+\RequirePackage{tikz}
+\RequirePackage{titlesec}
+\RequirePackage{fontspec}
+
+\setmainfont{DejaVu Sans}
+
+
+% -------------------------------------------------------
+% Monochrome mode
+% -------------------------------------------------------
+\RequirePackage{xcolor}
+\definecolor{BrincaBlack}{gray}{0.1}
+\color{BrincaBlack}
+\pagecolor{white}
+
+% -------------------------------------------------------
+% Page layout and paragraph spacing
+% -------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\baselinestretch}{1.2}
+
+
+% -------------------------------------------------------
+% BrincaTeX core utilities
+% -------------------------------------------------------
+\RequirePackage{luacode}
+
+% Load the Lua module
+\directlua{
+  brinca = dofile("lua/main.lua")
+  brinca.load_config("brincatex.conf")
+}
+
+% Public LaTeX interface
+\newcommand{\brincaStageName}[1]{%
+  \directlua{tex.print(brinca.stage_name("#1"))}%
+}
+
+\newcommand{\brincaAgeGroup}[1]{%
+  \directlua{tex.print(brinca.age_group("#1"))}%
+}
+
+\newcommand{\brincaTheme}{%
+  \directlua{tex.print(brinca.theme())}%
+}
+
+\newcommand{\brincaSeed}{%
+  \directlua{tex.print(brinca.seed())}%
+}
+
+
+% -------------------------------------------------------
+% Section styling
+% -------------------------------------------------------
+\titleformat{\section}
+  {\large\bfseries}
+  {}
+  {0pt}
+  {}
+  [\vspace{0.5em}\rule{\textwidth}{0.4pt}]
+
+% -------------------------------------------------------
+% End of brincatex.sty
+% -------------------------------------------------------
